@@ -1,0 +1,3 @@
+- `commands` is declared as a namespace in `@types/vscode`
+- `getCommands` is declared as `export function getCommands(filterInternal?: boolean): Thenable<string[]>;`
+- reference location in this workspace: `node_modules/@types/vscode/index.d.ts:10978` and `node_modules/@types/vscode/index.d.ts:11034`
