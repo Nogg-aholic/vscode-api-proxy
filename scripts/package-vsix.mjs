@@ -4,12 +4,15 @@ import path from 'node:path';
 
 const packageRoot = path.resolve(import.meta.dirname, '..');
 const stageRoot = path.join(packageRoot, '.vsix-stage');
+const workspaceRoot = path.resolve(packageRoot, '..', '..');
+const localNrpcRoot = path.join(workspaceRoot, 'nRPC');
 
 await run('node', [path.join(packageRoot, 'scripts', 'bump-version.mjs')], packageRoot);
 await run('node', [path.join(packageRoot, 'scripts', 'clean.mjs')], packageRoot);
 await run('bunx', ['tsc', '-p', './tsconfig.json'], packageRoot);
 await prepareStage();
 await run('npm', ['install', '--omit=dev', '--ignore-scripts', '--no-package-lock'], stageRoot);
+await stageLocalNrpcPackage();
 await run(
   'bunx',
   [
@@ -31,13 +34,41 @@ async function prepareStage() {
   await copyIfExists('out');
   await copyIfExists('docs');
   await copyIfExists('media');
-  await copyIfExists('src/shared/scalarDocsTemplate.html');
   await copyIfExists('plugin.json');
   await copyIfExists('README.md');
 
   const packageJson = JSON.parse(await readFile(path.join(packageRoot, 'package.json'), 'utf8'));
   delete packageJson.devDependencies;
+  if (packageJson.dependencies) {
+    delete packageJson.dependencies['@nogg-aholic/nrpc'];
+  }
   await writeFile(path.join(stageRoot, 'package.json'), `${JSON.stringify(packageJson, null, 2)}\n`, 'utf8');
+}
+
+async function stageLocalNrpcPackage() {
+  const nrpcPackageJsonPath = path.join(localNrpcRoot, 'package.json');
+  const nrpcPackageJson = JSON.parse(await readFile(nrpcPackageJsonPath, 'utf8'));
+  const stagedNrpcRoot = path.join(stageRoot, 'node_modules', '@nogg-aholic', 'nrpc');
+
+  await mkdir(path.dirname(stagedNrpcRoot), { recursive: true });
+  await mkdir(stagedNrpcRoot, { recursive: true });
+  await cp(path.join(localNrpcRoot, 'dist'), path.join(stagedNrpcRoot, 'dist'), { recursive: true, force: true });
+
+  const stagedNrpcPackageJson = {
+    ...nrpcPackageJson,
+  };
+  delete stagedNrpcPackageJson.devDependencies;
+  delete stagedNrpcPackageJson.scripts;
+  await writeFile(path.join(stagedNrpcRoot, 'package.json'), `${JSON.stringify(stagedNrpcPackageJson, null, 2)}\n`, 'utf8');
+
+  for (const maybeFile of ['README.md', 'LICENSE']) {
+    await cp(path.join(localNrpcRoot, maybeFile), path.join(stagedNrpcRoot, maybeFile), { force: true }).catch((error) => {
+      if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') {
+        return;
+      }
+      throw error;
+    });
+  }
 }
 
 async function copyIfExists(relativePath) {

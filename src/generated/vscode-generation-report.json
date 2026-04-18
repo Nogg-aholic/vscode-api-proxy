@@ -1,0 +1,204 @@
+{
+  "discoveredCount": 69,
+  "accepted": [
+    "vscode.authentication.getAccounts",
+    "vscode.commands.executeCommand",
+    "vscode.commands.getCommands",
+    "vscode.debug.addBreakpoints",
+    "vscode.debug.removeBreakpoints",
+    "vscode.debug.startDebugging",
+    "vscode.debug.stopDebugging",
+    "vscode.env.asExternalUri",
+    "vscode.env.openExternal",
+    "vscode.extensions.getExtension",
+    "vscode.languages.createDiagnosticCollection",
+    "vscode.languages.getLanguages",
+    "vscode.languages.match",
+    "vscode.languages.setTextDocumentLanguage",
+    "vscode.lm.selectChatModels",
+    "vscode.window.createTextEditorDecorationType",
+    "vscode.window.showNotebookDocument",
+    "vscode.window.showOpenDialog",
+    "vscode.window.showSaveDialog",
+    "vscode.window.showWorkspaceFolderPick",
+    "vscode.workspace.asRelativePath",
+    "vscode.workspace.createFileSystemWatcher",
+    "vscode.workspace.findFiles",
+    "vscode.workspace.getConfiguration",
+    "vscode.workspace.getWorkspaceFolder",
+    "vscode.workspace.save",
+    "vscode.workspace.saveAll",
+    "vscode.workspace.saveAs",
+    "vscode.workspace.updateWorkspaceFolders"
+  ],
+  "rejected": [
+    {
+      "symbol": "vscode.authentication.registerAuthenticationProvider",
+      "reason": "known-unsafe-symbol"
+    },
+    {
+      "symbol": "vscode.debug.asDebugSourceUri",
+      "reason": "Unsupported type for codec generation: DebugProtocolSource"
+    },
+    {
+      "symbol": "vscode.debug.registerDebugAdapterDescriptorFactory",
+      "reason": "Unsupported type for codec generation: empty object in vscode.debug.registerDebugAdapterDescriptorFactory parameter factory"
+    },
+    {
+      "symbol": "vscode.debug.registerDebugAdapterTrackerFactory",
+      "reason": "Unsupported type for codec generation: empty object in vscode.debug.registerDebugAdapterTrackerFactory parameter factory"
+    },
+    {
+      "symbol": "vscode.languages.createLanguageStatusItem",
+      "reason": "known-unsafe-symbol"
+    },
+    {
+      "symbol": "vscode.languages.registerCallHierarchyProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerCallHierarchyProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerColorProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerColorProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerDeclarationProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerDeclarationProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerDefinitionProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerDefinitionProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerDocumentFormattingEditProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerDocumentFormattingEditProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerDocumentHighlightProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerDocumentHighlightProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerDocumentSymbolProvider",
+      "reason": "known-unsafe-symbol"
+    },
+    {
+      "symbol": "vscode.languages.registerEvaluatableExpressionProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerEvaluatableExpressionProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerHoverProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerHoverProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerImplementationProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerImplementationProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerInlineCompletionItemProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerInlineCompletionItemProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerLinkedEditingRangeProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerLinkedEditingRangeProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerOnTypeFormattingEditProvider",
+      "reason": "known-unsafe-symbol"
+    },
+    {
+      "symbol": "vscode.languages.registerReferenceProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerReferenceProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerSelectionRangeProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerSelectionRangeProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerTypeDefinitionProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerTypeDefinitionProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.registerTypeHierarchyProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.registerTypeHierarchyProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.languages.setLanguageConfiguration",
+      "reason": "Unsupported type for codec generation: empty object in vscode.languages.setLanguageConfiguration return"
+    },
+    {
+      "symbol": "vscode.lm.invokeTool",
+      "reason": "Unsupported type for codec generation: object"
+    },
+    {
+      "symbol": "vscode.notebooks.createRendererMessaging",
+      "reason": "Unsupported type for codec generation: empty object in vscode.notebooks.createRendererMessaging return"
+    },
+    {
+      "symbol": "vscode.tasks.executeTask",
+      "reason": "Unsupported type for codec generation: CustomExecution"
+    },
+    {
+      "symbol": "vscode.tasks.fetchTasks",
+      "reason": "Unsupported type for codec generation: CustomExecution"
+    },
+    {
+      "symbol": "vscode.tasks.registerTaskProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.tasks.registerTaskProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.window.createInputBox",
+      "reason": "known-unsafe-symbol"
+    },
+    {
+      "symbol": "vscode.window.createQuickPick",
+      "reason": "known-unsafe-symbol"
+    },
+    {
+      "symbol": "vscode.window.createWebviewPanel",
+      "reason": "known-unsafe-symbol"
+    },
+    {
+      "symbol": "vscode.window.registerCustomEditorProvider",
+      "reason": "known-unsafe-symbol"
+    },
+    {
+      "symbol": "vscode.window.registerTerminalLinkProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.window.registerTerminalLinkProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.window.registerTerminalProfileProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.window.registerTerminalProfileProvider parameter provider"
+    },
+    {
+      "symbol": "vscode.window.registerUriHandler",
+      "reason": "Unsupported type for codec generation: empty object in vscode.window.registerUriHandler parameter handler"
+    },
+    {
+      "symbol": "vscode.window.registerWebviewPanelSerializer",
+      "reason": "Unsupported type for codec generation: empty object in vscode.window.registerWebviewPanelSerializer parameter serializer"
+    },
+    {
+      "symbol": "vscode.window.registerWebviewViewProvider",
+      "reason": "known-unsafe-symbol"
+    },
+    {
+      "symbol": "vscode.workspace.applyEdit",
+      "reason": "known-unsafe-symbol"
+    },
+    {
+      "symbol": "vscode.workspace.registerNotebookSerializer",
+      "reason": "Unsupported type for codec generation: empty object in vscode.workspace.registerNotebookSerializer parameter serializer"
+    },
+    {
+      "symbol": "vscode.workspace.registerTaskProvider",
+      "reason": "Unsupported type for codec generation: empty object in vscode.workspace.registerTaskProvider parameter provider"
+    }
+  ],
+  "acceptedCount": 29,
+  "rejectedCount": 40,
+  "entryFile": "E:\\noJSX-packages\\proxies\\vscode-api-proxy\\src\\generated\\vscode-host-contract.ts",
+  "rootType": "GeneratedVscodeHostContract",
+  "generatedFiles": [
+    "src/generated/vscode-auto-contract.ts",
+    "src/generated/vscode-openapi.ts"
+  ]
+}

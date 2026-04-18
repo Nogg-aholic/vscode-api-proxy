@@ -7,6 +7,7 @@ import { writeServerInfo } from '../server-info.js';
 import { handleFetchTransportRequest } from '../transports/fetch-rpc.js';
 import { createWsRpcServer, tryHandleWsUpgrade } from '../transports/ws-rpc.js';
 import { ProxyConnectionRegistry, type ProxyConnectionState } from './connection-state.js';
+import { vscodeCodecRegistry } from '../../generated/vscode-auto-contract.js';
 
 export type ProxyRuntimeState = {
   running: boolean;
@@ -51,6 +52,7 @@ export class ProxyServerController implements vscode.Disposable {
 
     if (this.config.transportMode === 'ws' || this.config.transportMode === 'both') {
       this.wsServer = createWsRpcServer({
+        getMethodCodec: vscodeCodecRegistry,
         onSocketState: (event) => {
           if (event.type === 'connected') {
             this.connectionRegistry.upsert({

@@ -24,31 +24,3 @@ export function parseRpcRequest(value: unknown): { path: string[]; args: unknown
     args: [...payload.args],
   };
 }
-
-export function parseDescribeArgs(args: readonly unknown[]): string[] {
-  const rawPath = args[0];
-  if (rawPath == null) return [];
-  if (!Array.isArray(rawPath) || !rawPath.every((segment) => typeof segment === 'string')) {
-    throw new Error('Describe request expects args[0] to be a string array path.');
-  }
-  return [...rawPath];
-}
-
-export function parseOpenApiArgs(args: readonly unknown[]): string {
-  const symbol = args[0];
-  if (typeof symbol !== 'string' || symbol.length === 0) {
-    throw new Error('OpenAPI request expects args[0] to be a non-empty symbol string.');
-  }
-  return symbol;
-}
-
-export function parseOpenApiTargetArgs(args: readonly unknown[]): string | string[] {
-  const target = args[0];
-  if (typeof target === 'string' && target.length > 0) {
-    return target;
-  }
-  if (Array.isArray(target) && target.every((segment) => typeof segment === 'string')) {
-    return [...target];
-  }
-  throw new Error('OpenAPI catalog request expects args[0] to be a non-empty symbol string or string array path.');
-}

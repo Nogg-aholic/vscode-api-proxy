@@ -2,7 +2,7 @@
   "name": "vscode-api-proxy",
   "displayName": "VS Code API Proxy",
   "description": "Minimal typed VS Code API proxy for external runtimes.",
-  "version": "0.0.35",
+  "version": "0.0.61",
   "publisher": "local",
   "type": "module",
   "main": "./out/extension.js",
@@ -31,7 +31,11 @@
         },
         "vscodeApiProxy.transport": {
           "type": "string",
-          "enum": ["fetch", "ws", "both"],
+          "enum": [
+            "fetch",
+            "ws",
+            "both"
+          ],
           "default": "both",
           "description": "Select which RPC transports the extension exposes."
         },
@@ -66,7 +70,8 @@
       "vscodeApiProxy": [
         {
           "id": "vscodeApiProxy.sidebarView",
-          "name": "Proxy Control"
+          "name": "Proxy Control",
+          "type": "webview"
         }
       ]
     },
@@ -84,24 +89,22 @@
   "scripts": {
     "clean": "node ./scripts/clean.mjs",
     "bump:version": "node ./scripts/bump-version.mjs",
-    "compile": "node ./scripts/clean.mjs && bunx tsc -p ./tsconfig.json",
+    "generate:vscode-rpc": "bun ./scripts/generate-vscode-rpc-contract.ts",
+    "compile": "node ./scripts/clean.mjs && bun run generate:vscode-rpc && bunx tsc -p ./tsconfig.json",
     "watch": "bunx tsc -p ./tsconfig.json --watch",
-    "test:resolve-methods": "bunx tsc -p ./tsconfig.json && node ./out/test/resolveMethods.test.js",
-    "test:resolve-methods:fallrun": "bunx tsc -p ./tsconfig.json && node ./out/test/resolveMethods.fallrun.test.js",
-    "test:openapi-catalog-rpc": "bunx tsc -p ./tsconfig.json && node ./out/test/openApiCatalogRpc.test.js",
-    "test:openapi-projection": "bunx tsc -p ./tsconfig.json && node ./out/test/openApiProjection.vscodeFunction.test.js",
+    "test:resolve-methods": "bun run generate:vscode-rpc && bunx tsc -p ./tsconfig.json && node ./out/test/resolveMethods.test.js",
+    "test:resolve-methods:fallrun": "bun run generate:vscode-rpc && bunx tsc -p ./tsconfig.json && node ./out/test/resolveMethods.fallrun.test.js",
     "package:vsix": "node ./scripts/package-vsix.mjs"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
     "@types/ws": "^8.18.1",
-    "@vscode/vsce": "^3.7.1",
-    "typescript": "^6.0.2"
+    "@vscode/vsce": "^3.9.0",
+    "typescript": "^6.0.3"
   },
   "dependencies": {
     "@types/vscode": "^1.115.0",
     "ws": "^8.20.0",
-    "ts-morph": "^27.0.2",
-		"@nogg-aholic/nrpc": "https://github.com/Nogg-aholic/nRPC/releases/download/v0.1.3/nogg-aholic-nrpc-0.1.3.tgz"
+    "@nogg-aholic/nrpc": "file:../../nRPC"
   }
 }

@@ -1,59 +1,37 @@
 import type * as http from 'node:http';
 import type { URL } from 'node:url';
+import { resolveGeneratedDocsResponse } from '@nogg-aholic/nrpc/docs-runtime';
 import { writeHtml, writeJson } from '../http-utils.js';
-import { getOpenApiCatalogDocument, getOpenApiCatalogHtml } from './openapi-catalog.js';
+import { vscodeDocsHtml, vscodeDocsJson, vscodeDocsMethods } from '../../generated/vscode-openapi.js';
 
 export async function tryHandleFetchDocsRequest(
   method: string,
   requestUrl: URL,
   response: http.ServerResponse,
+  routeMatch?: { entry: { methodName: string } } | null,
 ): Promise<boolean> {
-  if (method === 'GET' && requestUrl.pathname === '/openapi') {
-    const symbol = readSymbolQuery(requestUrl);
-    if (!symbol) {
-      writeJson(response, 400, { ok: false, error: 'Missing symbol query parameter.' });
-      return true;
-    }
-    try {
-      writeJson(response, 200, await getOpenApiCatalogDocument(symbol));
-    } catch (error) {
-      writeJson(response, 400, { ok: false, error: error instanceof Error ? error.message : String(error) });
-    }
+  const resolved = resolveGeneratedDocsResponse({
+    method,
+    requestUrl,
+    acceptHeader: response.req?.headers.accept,
+    routeMethodName: routeMatch?.entry.methodName ?? null,
+    namespacePath: '/vscode',
+    artifacts: {
+      json: vscodeDocsJson,
+      html: vscodeDocsHtml,
+      methods: vscodeDocsMethods,
+    },
+  });
+
+  if (!resolved) {
+    return false;
+  }
+
+  if (resolved.kind === 'json') {
+    writeJson(response, resolved.status, resolved.body);
     return true;
   }
 
-  if (method === 'GET' && requestUrl.pathname === '/openapi/scalar') {
-    const symbol = readSymbolQuery(requestUrl);
-    if (!symbol) {
-      writeJson(response, 400, { ok: false, error: 'Missing symbol query parameter.' });
-      return true;
-    }
-    try {
-      writeHtml(response, 200, await getOpenApiCatalogHtml(symbol));
-    } catch (error) {
-      writeJson(response, 400, { ok: false, error: error instanceof Error ? error.message : String(error) });
-    }
-    return true;
-  }
-
-  return false;
-}
-
-function readSymbolQuery(requestUrl: URL): string | null {
-  const symbol = requestUrl.searchParams.get('symbol');
-  if (symbol) {
-    return symbol;
-  }
-
-  const pathValue = requestUrl.searchParams.get('path');
-  if (pathValue) {
-    return pathValue;
-  }
-
-  const namespaceValue = requestUrl.searchParams.get('namespace');
-  if (namespaceValue) {
-    return namespaceValue;
-  }
-
-  return null;
+  writeHtml(response, resolved.status, String(resolved.body));
+  return true;
 }

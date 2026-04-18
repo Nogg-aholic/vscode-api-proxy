@@ -1,4 +1,8 @@
-import type { HostTransport } from './callHost.js';
+
+export type HostTransport = (request: {
+  path: readonly string[];
+  args: readonly unknown[];
+}) => Promise<unknown>;
 
 export function createHttpHostTransport(endpoint: string): HostTransport {
   return async ({ path, args }) => {
